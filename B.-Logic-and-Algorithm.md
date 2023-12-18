@@ -45,3 +45,8 @@ This section can be divided into the following sections (the order does not foll
 * Legal move logic: This is where I implement to check if a piece is a moveable space. Initially, the logic is as following "if <there is a legal move in this quarter> && < if the selected location match the legal move> || <... similar logic for the rest of the pther quarter> then this is a legal move." However, I could not debug what is going behind the scene which I used the same logic to draw my possible moves. Thus, due to the limited I have left, I opt for another option, which is useable but is not too reliable. It goes as follow. If (<changes in x_axis > == <changes in y_axis>) && <changes in x_axis == 1> thus we made a legal move.  If (<changes in x_axis > == <changes in y_axis>) && <changes in x_axis == 2> thus we made a legal jump. else it is illegal. The two problems with this is that pieces can jump over empty spaces and it can jump on top of another piece and delete it. This works only if players follow and click on where it is the legal moves drawn on the spaces.
 
 * Wining game logic: this will run a for loop and count the number of each color left, if any color's number of piece become 0, the other one will win. 
+
+## cursor_control.v
+
+* Cursor logic is implemented using a finite state machine where the x and y value only change by 1 when we press on the button and then release it. 
+* Selected piece, this is a simple register that remember the selected piece location in the axis of x and y.
